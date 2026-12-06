@@ -1,180 +1,1029 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陳俊誠 | Artist Portfolio</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            margin: 0;
-            background: #ffffff;
-            color: #222222;
-            font-family: Georgia, "Noto Serif TC", serif;
-            line-height: 1.9;
-        }
+<title>陳俊誠 | CHEN JUN CHENG | Artist</title>
 
-        header {
-            padding: 30px 6%;
-            border-bottom: 1px solid #dddddd;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+<meta name="description" content="陳俊誠藝術家官方網站，油畫創作、螺絲系列、石獅子系列、美食系列與展覽經歷。">
 
-        .logo {
-            font-family: Arial, sans-serif;
-            font-size: 22px;
-            letter-spacing: 5px;
-            font-weight: bold;
-        }
+<style>
 
-        nav a {
-            color: #222222;
-            text-decoration: none;
-            margin-right: 20px;
-            font-size: 15px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        nav a:hover {
-            color: #999999;
-        }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
-        section {
-            max-width: 1000px;
-            margin: auto;
-            padding: 70px 6%;
-        }
+body {
+    margin: 0;
+    background: #f7f5ef;
+    color: #262626;
+    font-family: Georgia, "Microsoft JhengHei", serif;
+    line-height: 1.9;
+}
 
-        h1 {
-            font-size: 56px;
-            font-weight: normal;
-            margin-top: 0;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        p {
-            font-size: 19px;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 30px;
-        }
-
-        .artwork {
-            background: #f2f2f2;
-            aspect-ratio: 4 / 5;
-            display: grid;
-            place-items: center;
-            color: #888888;
-        }
-
-        footer {
-            text-align: center;
-            border-top: 1px solid #dddddd;
-            padding: 30px;
-            font-size: 13px;
-        }.hover-slideshow {
+img {
     display: block;
-    position: relative;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
+    width: 100%;
+}
+
+/* 頂部導覽列 */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: rgba(247,245,239,0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #dedbd3;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 18px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #a58b64;
+}
+
+.menu-button {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 26px;
     cursor: pointer;
 }
 
-.hover-slideshow img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    opacity: 0;
-    transition: opacity 0.6s ease;
+/* 首頁大型輪播 */
+
+.hero {
+    position: relative;
+    height: 85vh;
+    min-height: 450px;
+    background: #263b48;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
-.hover-slideshow img.active {
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.slide.active {
     opacity: 1;
 }
-    </style>
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.32);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 25px;
+}
+
+.hero-label {
+    font-size: 13px;
+    letter-spacing: 6px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,7vw,95px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero-chinese {
+    font-size: 21px;
+    letter-spacing: 6px;
+}
+
+.hero-button {
+    display: inline-block;
+    border: 1px solid white;
+    padding: 12px 30px;
+    margin-top: 30px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: white;
+    color: #222;
+}
+
+.dots {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 3;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: transparent;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: white;
+}
+
+/* 共用版面 */
+
+section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 100px 6%;
+}
+
+.section-label {
+    font-family: Arial, sans-serif;
+    color: #968164;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.section-title {
+    font-size: clamp(42px,5vw,65px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 10px 0 40px;
+}
+
+/* 藝術家介紹 */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.artist-photo {
+    max-height: 600px;
+    object-fit: contain;
+}
+
+.artist-name {
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 4px;
+}
+
+.english {
+    font-size: 17px;
+    color: #666;
+}
+
+.chinese {
+    font-size: 17px;
+}
+
+/* 作品區 */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+.featured {
+    grid-column: 1 / -1;
+}
+
+.work-image {
+    overflow: hidden;
+    background: #ebe8e0;
+}
+
+.work-image img {
+    height: 450px;
+    object-fit: contain;
+    transition: transform 0.7s ease;
+}
+
+.featured .work-image img {
+    height: 600px;
+}
+
+.work-card:hover img {
+    transform: scale(1.025);
+}
+
+.work-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #ccc7bc;
+}
+
+.work-info h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.work-info p {
+    color: #777;
+    font-size: 15px;
+    margin: 0;
+}
+
+.arrow {
+    font-size: 30px;
+    transition: transform 0.3s;
+}
+
+.work-card:hover .arrow {
+    transform: translate(5px,-5px);
+}
+
+.work-caption {
+    font-size: 13px;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* 展覽經歷 */
+
+.exhibition-bg {
+    background: #ebe8e0;
+}
+
+.exhibition-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid #d2cdc2;
+}
+
+.year {
+    color: #968164;
+    font-size: 24px;
+}
+
+.exhibition-name {
+    font-size: 19px;
+}
+
+.exhibition-place {
+    font-size: 14px;
+    color: #777;
+}
+
+/* 聯絡資訊 */
+
+.contact-bg {
+    background: #242424;
+    color: #f7f5ef;
+    text-align: center;
+}
+
+.contact-bg section {
+    padding: 90px 6%;
+}
+
+.contact-link {
+    display: inline-block;
+    padding: 13px 30px;
+    border: 1px solid #aaa;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.contact-link:hover {
+    background: white;
+    color: #222;
+}
+
+/* Instagram 浮標 */
+
+.instagram-float {
+    position: fixed;
+    right: 22px;
+    bottom: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #242424;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px #0003;
+    z-index: 9999;
+    transition: 0.3s;
+}
+
+.instagram-float:hover {
+    background: #a58b64;
+    transform: translateY(-5px);
+}
+
+/* 頁尾 */
+
+footer {
+    background: #242424;
+    color: #aaa;
+    border-top: 1px solid #444;
+    padding: 25px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* 滑動淡入效果 */
+
+.reveal {
+    transition: opacity 0.9s, transform 0.9s;
+}
+
+.reveal.hidden {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+/* 手機版 */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #f7f5ef;
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        height: 75vh;
+        min-height: 400px;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .hero-chinese {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .featured {
+        grid-column: auto;
+    }
+
+    .work-image img,
+    .featured .work-image img {
+        height: auto;
+        max-height: 500px;
+    }
+
+    .exhibition-row {
+        grid-template-columns: 65px 1fr;
+        gap: 12px;
+    }
+
+    .exhibition-name {
+        font-size: 16px;
+    }
+
+    .instagram-float {
+        width: 46px;
+        height: 46px;
+        right: 15px;
+        bottom: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
-    <header>
-        <div class="logo">CHEN JUN CHENG</div>
-        <nav> <a href="#about">About</a> <a href="#artworks">Artworks</a> <a href="#exhibitions">Exhibitions</a> <a
-                href="#contact">Contact</a> </nav>
-    </header>
-    <section id="about">
-        <h1>About</h1>
-        <p> My paintings explore the space between reality and fantasy, transforming everyday objects into symbols of
-            memory, imagination and human experience. </p>
-        <p> 我的創作遊走於現實與幻想之間， 以家庭工廠的成長經驗為起點， 將日常工業物件轉化為承載記憶、 情感與想像的藝術語言。 </p>
-    </section>
-    <section id="artworks">
-        <h1>Artworks</h1>
-        <div class="gallery">
-            <div>
-               <a href="screw.html" class="hover-slideshow">
-    <img src="images/screw.jpg" class="active" alt="螺絲系列">
-    <img src="images/screw02.jpg" alt="螺絲作品二">
-    <img src="images/screw03.jpg" alt="螺絲作品三">
-    <img src="images/screw04.jpg" alt="螺絲作品四">
-</a>
-</a>
-                 <p>螺絲系列</p>
+
+<!-- 導覽列 -->
+
+<header>
+
+    <a class="logo" href="#home">
+        CHEN JUN CHENG
+    </a>
+
+    <button class="menu-button"
+            aria-label="開啟選單"
+            aria-expanded="false"
+            onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <nav id="navigation">
+        <a href="#about">About</a>
+        <a href="#artworks">Artworks</a>
+        <a href="#exhibitions">Exhibitions</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- 首頁輪播 -->
+
+<div class="hero" id="home">
+
+    <div class="slide active"
+         style="background-image:url('images/screw.jpg')">
+    </div>
+
+    <div class="slide"
+         style="background-image:url('images/screw02.jpg')">
+    </div>
+
+    <div class="slide"
+         style="background-image:url('images/screw03.jpg')">
+    </div>
+
+    <div class="slide"
+         style="background-image:url('images/screw04.jpg')">
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            CHEN JUN CHENG
+        </div>
+
+        <h1>
+            Between Reality<br>
+            and Fantasy
+        </h1>
+
+        <div class="hero-chinese">
+            現實與幻想之間
+        </div>
+
+        <a class="hero-button" href="#artworks">
+            EXPLORE ARTWORKS
+        </a>
+
+    </div>
+
+    <div class="dots">
+        <button class="dot active"
+                aria-label="第一張作品"
+                onclick="showSlide(0)"></button>
+
+        <button class="dot"
+                aria-label="第二張作品"
+                onclick="showSlide(1)"></button>
+
+        <button class="dot"
+                aria-label="第三張作品"
+                onclick="showSlide(2)"></button>
+
+        <button class="dot"
+                aria-label="第四張作品"
+                onclick="showSlide(3)"></button>
+    </div>
+
+</div>
+
+<!-- 藝術家介紹 -->
+
+<section id="about" class="reveal">
+
+    <div class="section-label">
+        01 — THE ARTIST
+    </div>
+
+    <h2 class="section-title">About</h2>
+
+    <div class="about-grid">
+
+        <img class="artist-photo"
+             src="images/artist.jpg"
+             alt="陳俊誠油畫創作過程">
+
+        <div>
+
+            <h3 class="artist-name">
+                陳俊誠
+            </h3>
+
+            <p class="english">
+                My paintings explore the space between
+                reality and fantasy. Inspired by my
+                upbringing in a family-run factory,
+                I use screws as symbols of family,
+                labor and memory, transforming
+                mechanical structures and everyday
+                scenes into a personal visual language.
+            </p>
+
+            <p class="chinese">
+                我的創作遊走於現實與幻想之間，
+                以螺絲作為載體，延伸家庭、勞動與記憶的象徵。
+                靈感源自於工廠成長背景，
+                將機械結構與日常景象轉化為個人語言。
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 作品展示 -->
+
+<section id="artworks" class="reveal">
+
+    <div class="section-label">
+        02 — SELECTED WORKS
+    </div>
+
+    <h2 class="section-title">Artworks</h2>
+
+    <div class="gallery">
+
+        <!-- 螺絲系列 -->
+
+        <a href="screw.html"
+           class="work-card featured"
+           id="screwCard">
+
+            <div class="work-image">
+
+                <img id="screwPreview"
+                     src="images/screw.jpg"
+                     alt="螺絲系列油畫">
+
             </div>
-            <div>
-              <img src="images/lion.jpg" alt="石獅子系列" style="width:100%; height:auto;">
-                <p>石獅子系列</p>
+
+            <div class="work-info">
+
+                <div>
+                    <h2>Screw Series</h2>
+                    <p>螺絲系列</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
             </div>
-            <div>
-              <img src="images/stilllife.jpg" alt="美食系列" style="width:100%; height:auto;">
-                <p>美食系列</p>
+
+            <div class="work-caption">
+                View Collection — 瀏覽系列作品
+            </div>
+
+        </a>
+
+        <!-- 石獅子系列 -->
+
+        <div class="work-card">
+
+            <div class="work-image">
+
+                <img src="images/lion.jpg"
+                     alt="石獅子系列油畫"
+                     loading="lazy">
+
+            </div>
+
+            <div class="work-info">
+
+                <div>
+                    <h2>Stone Lion Series</h2>
+                    <p>石獅子系列</p>
+                </div>
+
             </div>
 
         </div>
-    </section>
-    <section id="exhibitions">
-        <h1>Exhibitions</h1>
-        <p>2026 — WHATZ 國際當代藝術博覽會</p>
-        <p>2025 — WHATZ 國際當代藝術博覽會</p>
-    </section>
-    <section id="contact">
-        <h1>Contact</h1>
-        <p>藝術合作｜展覽邀約｜原作收藏</p>
-        <p>聯絡資訊建置中</p>
-    </section>
-    <footer> © 2026 CHEN JUN CHENG. All Rights Reserved. </footer>
-    <script>
-document.querySelectorAll('.hover-slideshow').forEach(slideshow => {
-    const images = slideshow.querySelectorAll('img');
-    let current = 0;
-    let timer;
 
-    slideshow.addEventListener('mouseenter', () => {
-        timer = setInterval(() => {
-            images[current].classList.remove('active');
-            current = (current + 1) % images.length;
-            images[current].classList.add('active');
+        <!-- 美食系列 -->
+
+        <div class="work-card">
+
+            <div class="work-image">
+
+                <img src="images/stilllife.jpg"
+                     alt="美食系列油畫"
+                     loading="lazy">
+
+            </div>
+
+            <div class="work-info">
+
+                <div>
+                    <h2>Food Series</h2>
+                    <p>美食系列</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 展覽經歷 -->
+
+<div class="exhibition-bg">
+
+<section id="exhibitions" class="reveal">
+
+    <div class="section-label">
+        03 — ARTIST CV
+    </div>
+
+    <h2 class="section-title">Exhibitions</h2>
+
+    <div class="exhibition-row">
+
+        <div class="year">2026</div>
+
+        <div>
+            <div class="exhibition-name">
+                WHATZ 國際當代藝術博覽會
+            </div>
+            <div class="exhibition-place">
+                台北喜來登飯店
+            </div>
+        </div>
+
+    </div>
+
+    <div class="exhibition-row">
+
+        <div class="year">2025</div>
+
+        <div>
+            <div class="exhibition-name">
+                台灣藝術博覽會
+            </div>
+            <div class="exhibition-place">
+                台北世貿
+            </div>
+        </div>
+
+    </div>
+
+    <div class="exhibition-row">
+
+        <div class="year">2025</div>
+
+        <div>
+            <div class="exhibition-name">
+                蘭陽藝市匯流展
+            </div>
+            <div class="exhibition-place">
+                中興文創園區
+            </div>
+        </div>
+
+    </div>
+
+    <div class="exhibition-row">
+
+        <div class="year">2025</div>
+
+        <div>
+            <div class="exhibition-name">
+                觸動時刻－鄭志德師生聯展
+            </div>
+            <div class="exhibition-place">
+                中正紀念堂
+            </div>
+        </div>
+
+    </div>
+
+    <div class="exhibition-row">
+
+        <div class="year">2024</div>
+
+        <div>
+            <div class="exhibition-name">
+                藝起傳愛－公益畫展
+            </div>
+            <div class="exhibition-place">
+                宏藝術
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- 聯絡資訊 -->
+
+<div class="contact-bg">
+
+<section id="contact">
+
+    <div class="section-label">
+        04 — GET IN TOUCH
+    </div>
+
+    <h2 class="section-title">Contact</h2>
+
+    <p>Art Inquiries & Collaborations</p>
+
+    <p>作品收藏・展覽邀約・藝術合作</p>
+
+    <a class="contact-link"
+       href="https://www.instagram.com/_cj.cheng/"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        Instagram @_cj.cheng
+
+    </a>
+
+</section>
+
+</div>
+
+<!-- Instagram 浮動按鈕 -->
+
+<a class="instagram-float"
+   href="https://www.instagram.com/_cj.cheng/"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Instagram">
+
+    <svg width="25"
+         height="25"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8">
+
+        <rect x="3" y="3"
+              width="18" height="18" rx="5"/>
+
+        <circle cx="12" cy="12" r="4"/>
+
+        <circle cx="17.5" cy="6.5"
+                r="1" fill="currentColor"/>
+
+    </svg>
+
+</a>
+
+<footer>
+    © 2026 CHEN JUN CHENG. All Rights Reserved.
+</footer>
+
+<script>
+
+/* 螺絲系列圖片 */
+
+const screwImages = [
+    "images/screw.jpg",
+    "images/screw02.jpg",
+    "images/screw03.jpg",
+    "images/screw04.jpg"
+];
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* 首頁自動輪播 */
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+
+function showSlide(index) {
+
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+
+}
+
+if (!reducedMotion) {
+
+    setInterval(() => {
+
+        showSlide(
+            (currentSlide + 1) % slides.length
+        );
+
+    }, 5000);
+
+}
+
+/* 滑鼠移到螺絲系列時輪播 */
+
+const screwCard = document.getElementById("screwCard");
+const screwPreview = document.getElementById("screwPreview");
+
+let previewIndex = 0;
+let previewTimer;
+
+if (!reducedMotion) {
+
+    screwImages.forEach(path => {
+        const img = new Image();
+        img.src = path;
+    });
+
+    screwCard.addEventListener("mouseenter", () => {
+
+        clearInterval(previewTimer);
+
+        previewTimer = setInterval(() => {
+
+            previewIndex =
+                (previewIndex + 1) % screwImages.length;
+
+            screwPreview.src = screwImages[previewIndex];
+
         }, 1500);
+
     });
 
-    slideshow.addEventListener('mouseleave', () => {
-        clearInterval(timer);
-        images[current].classList.remove('active');
-        current = 0;
-        images[0].classList.add('active');
+    screwCard.addEventListener("mouseleave", () => {
+
+        clearInterval(previewTimer);
+
+        previewIndex = 0;
+
+        screwPreview.src = screwImages[0];
+
     });
+
+}
+
+/* 手機版選單 */
+
+function toggleMenu() {
+
+    const opened = document
+        .getElementById("navigation")
+        .classList.toggle("open");
+
+    document.querySelector(".menu-button")
+        .setAttribute("aria-expanded", opened);
+
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navigation")
+            .classList.remove("open");
+
+        document.querySelector(".menu-button")
+            .setAttribute("aria-expanded", "false");
+
+    });
+
 });
-</script>
-</body>
 
+/* 網頁滑動淡入 */
+
+if ("IntersectionObserver" in window && !reducedMotion) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.remove("hidden");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+
+        element.classList.add("hidden");
+
+        observer.observe(element);
+
+    });
+
+}
+
+</script>
+
+</body>
 </html>
