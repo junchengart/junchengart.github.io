@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artwork | CHEN JUN CHENG</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f3ee;
+    color: #252525;
+    font-family: Georgia, "Noto Serif TC", serif;
+}
+
+header {
+    padding: 28px 6%;
+    border-bottom: 1px solid #ddd;
+}
+
+header a {
+    color: #222;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 50px 6%;
+}
+
+.back {
+    color: #85775e;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.artwork-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 65px;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.artwork-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+}
+
+.series {
+    color: #968568;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.english-title {
+    color: #888;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.details {
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    margin: 35px 0;
+    padding: 20px 0;
+    line-height: 2.2;
+}
+
+h2 {
+    font-weight: normal;
+    font-size: 25px;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.contact {
+    display: inline-block;
+    border: 1px solid #95866d;
+    color: #655b49;
+    padding: 15px 30px;
+    margin-top: 25px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact:hover {
+    background: #95866d;
+    color: white;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #ccc;
+    margin-top: 60px;
+    padding: 30px 0;
+}
+
+.navigation a {
+    color: #555;
+    text-decoration: none;
+}
+
+footer {
+    background: #222;
+    color: #aaa;
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+}
+
+#lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    font-size: 35px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .artwork-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    main {
+        padding: 30px 6%;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    header a {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CHEN JUN CHENG</a>
+</header>
+
+<main>
+
+<a class="back" href="screw.html">
+    ← BACK TO SCREW SERIES
+</a>
+
+<div class="artwork-layout">
+
+    <div>
+        <img id="painting" class="artwork-image"
+             alt="油畫作品" tabindex="0"
+             role="button"
+             aria-label="放大作品">
+    </div>
+
+    <div>
+        <div class="series" id="series"></div>
+
+        <h1 id="name"></h1>
+
+        <div class="english-title" id="english"></div>
+
+        <div class="details">
+            創作年份｜<span id="year"></span><br>
+            作品尺寸｜<span id="size"></span><br>
+            創作媒材｜<span id="medium"></span>
+        </div>
+
+        <h2>作品導覽</h2>
+
+        <div class="series">ABOUT THE ARTWORK</div>
+
+        <p class="description" id="description"></p>
+
+        <a class="contact"
+           href="https://www.instagram.com/_cj.cheng/"
+           target="_blank" rel="noopener">
+            作品收藏洽詢
+        </a>
+    </div>
+
+</div>
+
+<div class="navigation">
+    <a id="previous">← 上一件作品</a>
+    <a href="screw.html">返回系列</a>
+    <a id="next">下一件作品 →</a>
+</div>
+
+</main>
+
+<footer>
+    © 2026 CHEN JUN CHENG. All Rights Reserved.
+</footer>
+
+<div id="lightbox">
+    <button class="close" aria-label="關閉">×</button>
+    <img id="largeImage" alt="放大的油畫作品">
+</div>
+
+<script>
+
+const artworks = [
+
+    {
+        image: "images/screw.jpg",
+        name: "序曲",
+        english: "Prelude",
+        year: "待填寫",
+        size: "待填寫",
+        medium: "油彩、畫布",
+        description: "螺絲支撐著一座位於海面上的房屋，象徵家庭工廠與家的關係。透過現實與幻想的交織，將平凡的工業零件轉化為支撐家庭生活與記憶的象徵。"
+    },
+
+    {
+        image: "images/screw02.jpg",
+        name: "作品二",
+        english: "",
+        year: "待填寫",
+        size: "待填寫",
+        medium: "油彩、畫布",
+        description: "待補充作品創作理念。"
+    },
+
+    {
+        image: "images/screw03.jpg",
+        name: "作品三",
+        english: "",
+        year: "待填寫",
+        size: "待填寫",
+        medium: "油彩、畫布",
+        description: "待補充作品創作理念。"
+    },
+
+    {
+        image: "images/screw04.jpg",
+        name: "作品四",
+        english: "",
+        year: "待填寫",
+        size: "待填寫",
+        medium: "油彩、畫布",
+        description: "待補充作品創作理念。"
+    }
+
+];
+
+const params = new URLSearchParams(window.location.search);
+
+let id = Number(params.get("id") || 1) - 1;
+
+if (!Number.isInteger(id) || id < 0 || id >= artworks.length) {
+    id = 0;
+}
+
+const art = artworks[id];
+
+document.title = art.name + " | CHEN JUN CHENG";
+
+document.getElementById("painting").src = art.image;
+document.getElementById("painting").alt = art.name;
+document.getElementById("series").textContent =
+    "SCREW SERIES — " + String(id + 1).padStart(2, "0");
+
+document.getElementById("name").textContent = art.name;
+document.getElementById("english").textContent = art.english;
+document.getElementById("year").textContent = art.year;
+document.getElementById("size").textContent = art.size;
+document.getElementById("medium").textContent = art.medium;
+document.getElementById("description").textContent = art.description;
+
+const previous = document.getElementById("previous");
+const next = document.getElementById("next");
+
+if (id > 0) {
+    previous.href = "artwork.html?id=" + id;
+} else {
+    previous.style.visibility = "hidden";
+}
+
+if (id < artworks.length - 1) {
+    next.href = "artwork.html?id=" + (id + 2);
+} else {
+    next.style.visibility = "hidden";
+}
+
+const painting = document.getElementById("painting");
+const lightbox = document.getElementById("lightbox");
+
+function openImage() {
+    document.getElementById("largeImage").src = art.image;
+    lightbox.style.display = "flex";
+}
+
+function closeImage() {
+    lightbox.style.display = "none";
+}
+
+painting.onclick = openImage;
+painting.onkeydown = function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openImage();
+    }
+};
+
+lightbox.onclick = closeImage;
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeImage();
+});
+
+</script>
+
+</body>
+</html>
